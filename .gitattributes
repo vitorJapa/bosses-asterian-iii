@@ -1,0 +1,5 @@
+*.xlsx binary
+*.jpg binary
+* text=auto eol=lf
+*.xlsx -text
+*.jpg -text

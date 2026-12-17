@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Bosses do Asterian III</title>
+<meta name="claude:search" content="Projeção de aparição dos bosses do RubinOT no servidor Asterian III, dia a dia pelos próximos 31 dias, e levantamento de aparições em 20 mundos. A pessoa escolhe um dia para ver o que checar, busca um boss, ordena pela chance e filtra por mundo. Cada nome abre a página do boss na TibiaWiki BR. A página mostra a hora da última atualização. Banner ilustrado de fantasia no topo e visual grafite neutro com mapa de calor verde-água. Também: boss tracker, calendário de bosses, previsão de respawn.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f6,#17181b);--ink:light-dark(#24262a,#e9eaec);--soft:light-dark(#5d626a,#a5aab2);--line:light-dark(#dfe0e2,#33363b);--band:light-dark(#33373d,#24272b);--deep:light-dark(#282b30,#1c1e22);--heat:light-dark(#2f7f79,#35857e);--teal:#86bfb7;--field:light-dark(#fff,#222529)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,40px)}h3{font-size:19px;margin:0 0 6px}
+p{margin:0;max-width:68ch}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.ruby{background:var(--band);color:#fff}.ruby p{color:#d5d8dc}
+header{background:#140b0a;text-align:center}header img{display:block;margin:auto;height:auto;width:min(100%,max(640px,112vh));max-width:100%}
+nav{background:var(--deep);padding:0 max(4vw,16px)}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{color:#d5d8dc;text-decoration:none;padding:11px 0 9px;min-height:46px;border-bottom:3px solid transparent;font-weight:500}
+nav a[aria-current]{color:#fff;border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.days{display:flex;gap:6px;overflow-x:auto;margin:22px 0 24px;padding:4px 4px 10px;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
+.days button{flex:none;width:62px;min-height:58px;border:0;border-radius:6px;background:#ffffff1c;color:#fff;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.days b{display:block;font-size:20px}
+.days button:hover{background:#ffffff33}
+.days [aria-pressed=true]{background:#fff;color:#24262a}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+#top{list-style:none;margin:10px 0 0;padding:0}
+#top li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:5px 0;font-size:18px}
+#top i{display:block;height:20px;background:var(--teal);border-radius:0 3px 3px 0;min-width:3px}
+#top b{text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.side>div+div{margin-top:22px}
+.side ul{margin:0;padding:0;list-style:none}.side li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #ffffff2e}.side li span:last-child{flex:none;font-variant-numeric:lining-nums tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 14px}
+label{display:grid;gap:3px;font-size:15px;color:var(--soft);flex:1 1 180px;max-width:300px}
+input,select{font:16px "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--soft);border-radius:6px;background:var(--field);color:var(--ink);width:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums}
+th{text-align:left;font-size:15px;font-weight:700;color:var(--soft);padding:8px 10px;border-bottom:2px solid var(--band);vertical-align:bottom;line-height:1.2}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:700}
+.p{--v:0;background:color-mix(in srgb,var(--heat) calc(var(--v)*62%),transparent);border-radius:4px;padding:2px 8px;display:inline-block;min-width:3.6em;text-align:center}
+#heat{border-collapse:separate;border-spacing:1px;min-width:1120px}
+#heat th{font-size:13px;padding:4px 2px;text-align:center;border:0;font-weight:500}
+#heat th:first-child{position:sticky;left:0;background:var(--bg);text-align:left;width:190px;min-width:150px;font-size:15px;font-weight:700;color:var(--ink);padding-right:8px;z-index:1}
+#heat td{padding:0;border:0;height:26px;text-align:center;font-size:13px;font-weight:500;background:color-mix(in srgb,var(--heat) calc(var(--v)*100%),var(--bg))}
+#heat .hi{color:#fff}
+#heat .on{color:var(--ink);font-weight:700;border-bottom:3px solid var(--heat)}
+.note{color:var(--soft);font-size:16px;margin-top:8px}
+.more{font:500 17px "Alegreya Sans",sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:6px;background:var(--band);color:#fff;cursor:pointer;margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:26px}
+.big{font:600 44px/1 "Grenze Gotisch",serif;color:var(--heat);display:block;margin-bottom:6px}
+footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{color:#fff}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#top li{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 2.8em;font-size:17px}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 9.5em}.stack td::before{content:attr(data-l);float:left;width:9em;margin-left:-9.5em;color:var(--soft);font-weight:400}.stack td:first-child{padding-left:0;font-size:19px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+.w{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}.w:hover{text-decoration-color:currentColor}
+@media(max-width:760px){.w{display:inline-block;padding:5px 0}}
+</style>
+</head>
+<body>
+<header><img src="banner.jpg" width="1344" height="756" alt="RubinOT, Asterian III, Portal de Caça a Bosses: quatro heróis enfrentam um demônio alado, e um jogador pergunta: Bora boss?"></header>
+<nav aria-label="Seções"><div class="in"><a href="#asterian-iii">Asterian III</a><a href="#mundos">Todos os mundos</a><a href="#calculo">Cálculo</a></div></nav>
+
+<main id="v-asterian-iii">
+<section class="ruby band"><div class="in">
+<h1>Quais bosses checar no Asterian III</h1>
+<p style="margin-top:10px">Escolha o dia e veja os bosses com maior chance de aparecer. O nome de cada boss abre a página dele na TibiaWiki.</p>
+<p id="upd" style="margin-top:6px;font-weight:700;color:#fff"></p>
+<p id="old" hidden style="margin-top:6px"></p>
+<div class="days" id="days" role="group" aria-label="Dia"></div>
+<div class="hero">
+<div><h3 id="dt"></h3><ol id="top"></ol></div>
+<div class="side">
+<div><h3>Só faltam no Asterian III</h3><p>Já apareceram nos outros quatro Asterian. Chance em 7 dias:</p><ul id="late"></ul></div>
+<div><h3>Datas fixas</h3><ul id="fix"></ul></div>
+</div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Chance de cada boss</h2>
+<p class="note">Contada a partir de <span class="ts"></span>. A janela é o período em que a próxima aparição tem 50% de chance de cair.</p>
+<div class="bar"><label>Buscar boss<input id="q1" type="search" autocomplete="off" placeholder="Ex.: Yeti"></label>
+<label>Ordenar por<select id="s1"><option value="2">Chance em 7 dias</option><option value="0">Chance em 24 h</option><option value="1">Chance em 3 dias</option><option value="4">Chance em 30 dias</option><option value="u">Última aparição</option><option value="b">Nome</option></select></label>
+<label>Mostrar<select id="f1"><option value="">Todos os bosses</option><option value="v">Já vistos no Asterian III</option><option value="n">Ainda não vistos</option></select></label></div>
+<table class="stack"><thead><tr><th>Boss<th>24 h<th>3 dias<th>7 dias<th>30 dias<th>Janela provável<th>Última aparição<th>Vezes<th>Confiança</tr></thead><tbody id="list"></tbody></table>
+<p id="e1" class="note" hidden>Nenhum boss encontrado. Confira o nome ou mude o filtro.</p>
+<button class="more" id="m1">Mostrar todos</button>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2 id="hc">Calendário</h2>
+<p class="note">Chance (%) de cada boss aparecer em cada dia. Quanto mais forte a cor, maior a chance; abaixo de 5% o número não aparece. A busca e a ordem acima também valem aqui.</p>
+<div class="scroll" style="margin-top:16px" tabindex="0" role="region" aria-label="Calendário de chances por dia"><table id="heat"><thead></thead><tbody></tbody></table></div>
+</div></section>
+</main>
+
+<main id="v-mundos" hidden><section class="band"><div class="in">
+<h1>Aparições em cada mundo</h1>
+<p class="note" id="wn"></p>
+<div class="bar"><label>Mundo<select id="w2"></select></label><label>Buscar boss<input id="q2" type="search" autocomplete="off" placeholder="Ex.: Ocyakao"></label>
+<label>Ordenar por<select id="s2"><option value="0">Chance em 24 h</option><option value="1">Chance em 3 dias</option><option value="2">Chance em 7 dias</option><option value="n">Mais aparições</option><option value="u">Última aparição</option><option value="b">Nome</option></select></label></div>
+<table class="stack"><thead><tr><th>Boss<th>Mundo<th>Aparições com data<th>Total no otbosstracker<th>Uma a cada<th>Última aparição<th>24 h<th>3 dias<th>7 dias<th>Confiança</tr></thead><tbody id="wl"></tbody></table>
+<p id="e2" class="note" hidden>Nenhum registro desse boss nesse mundo.</p>
+<button class="more" id="m2">Mostrar mais</button>
+</div></section></main>
+
+<main id="v-calculo" hidden><section class="band"><div class="in">
+<h1>Como a chance é calculada</h1>
+<p style="margin-top:14px">O cálculo olha quantos dias cada boss costuma levar para voltar, em todos os mundos com histórico, e quantos dias já se passaram desde a última morte. No Asterian III, se o boss nunca foi visto, a contagem começa na abertura do servidor.</p>
+<div class="facts">
+<div><span class="big">3.760 / 3.658</span><h3>Previsto e ocorrido</h3><p>Aparições em 30 dias que a simulação previu em seis mundos antigos, e as que de fato houve.</p></div>
+<div><span class="big">84% / 83%</span><h3>Teste da chance em 7 dias</h3><p>Nos outros mundos, quando o cálculo dava 84%, o boss apareceu em 83% das vezes. Quando dava 25%, em 26%.</p></div>
+<div><span class="big" id="dq"></span><h3>Desconto de servidor novo</h3><p>Nos cinco Asterian apareceram menos bosses que o previsto, provavelmente porque parte nasce e ninguém mata. A projeção desconta essa diferença, e o desconto é refeito a cada atualização com os últimos 30 dias.</p></div>
+</div>
+<div class="facts" style="margin-top:44px">
+<div><h3>O que conta como aparição</h3><p>Uma morte registrada. Se o boss nasceu e ninguém matou, nenhuma fonte registra. Mortes do mesmo boss no mesmo mundo em menos de 20 horas contam como uma.</p></div>
+<div><h3>Período coberto</h3><p>As mortes com data começam em 26/01/2026 e vão até a última atualização. A fonte não tem registros entre 09/04 e 06/05. O total do otbosstracker em Elysian começa em 03/12/2025. Em alguns mundos, o histórico começa bem depois.</p></div>
+<div><h3>Confiança</h3><p>No Asterian III ninguém tem confiança alta: o servidor ainda é novo. Média exige 100 ou mais intervalos em outros mundos e o boss já visto no III ou em dois outros Asterian.</p></div>
+<div><h3>Bosses com data fixa</h3><p>Ocyakao volta a cada 15 dias. Gaz'haragoth vem nos dias 1 e 15, e Feroxa no dia 13. O padrão se repete em todos os mundos com histórico.</p></div>
+<div><h3>Sem projeção</h3><p>Ferumbras, Ghazbaran, Morgaroth, Orshabaal e Rotworm Queen têm poucos registros para calcular.</p></div>
+<div><h3>Atualização</h3><p>A cada coleta, as mortes novas entram na conta e todas as chances são refeitas. Os dados atuais são de <span class="ts"></span>. O que morreu depois disso ainda não entrou na conta.</p></div>
+</div></div></section></main>
+
+<footer><div class="in">Dados: <a href="https://www.rubinottools.com/boss-tracker">rubinottools.com</a> e <a href="https://otbosstracker.com/">otbosstracker.com</a>. Horários de Brasília.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WD=['dom','seg','ter','qua','qui','sex','sáb'],two=n=>String(n).padStart(2,'0');
+let START,DAYS=[],META,today=0;const dm=d=>two(d.getDate())+'/'+two(d.getMonth()+1);
+const day=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'',full=s=>s?day(s)+(s.slice(0,4)==='2026'?'':'/'+s.slice(0,4))+(s.slice(11)==='00:00'?'':' '+s.slice(11)):'';
+const pct=v=>v==null?'':v<.005?'<1%':Math.round(v*100)+'%',cell=v=>v==null?'':`<span class="p" style="--v:${v}">${esc(pct(v))}</span>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
+const FIXW={Feroxa:'Feroxa_(Mortal)','Hairman the Huge':'Hairman_The_Huge','Man in the Cave':'Man_In_The_Cave','Arthom The Hunter':'Arthom_the_Hunter','Tzumrah The Dazzler':'Tzumrah_the_Dazzler','The Voice Of Ruin':'The_Voice_of_Ruin'};
+const wiki=b=>'https://www.tibiawiki.com.br/wiki/'+encodeURIComponent(FIXW[b]||b.replace(/ /g,'_')).replace(/'/g,'%27'),link=b=>`<a class="w" href="${wiki(b)}" target="_blank" rel="noopener">${esc(b)}</a>`;
+const clock=()=>{const ts=META.ts,sp=new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}),at=x=>new Date(x.replace(' ','T').slice(0,16)+'Z'),h=Math.max(0,(at(sp)-at(ts))/36e5);
+  today=Math.round((at(sp.slice(0,10)+'T00:00')-at(ts.slice(0,10)+'T00:00'))/864e5);
+  $('upd').textContent=`Dados de ${day(ts)} às ${ts.slice(11)} (Brasília), ${h<1?'há menos de 1 hora':h<48?`há ${Math.floor(h)} hora${h<2?'':'s'}`:`há ${Math.floor(h/24)} dias`}.`;
+  $('old').hidden=h<36;$('old').textContent='Os dados estão atrasados. Mortes mais recentes não entraram nas chances.';
+  document.querySelectorAll('.ts').forEach(e=>e.textContent=`${day(ts)}, ${ts.slice(11)}`)};
+let P=[],M=[],all1=false,lim=60,st={day:0};
+const sorter=k=>(a,b)=>{const n=a.b.localeCompare(b.b);if(k==='b')return n;if(k==='u')return (b.u||'').localeCompare(a.u||'')||n;if(k==='n')return b.n-a.n||n;return (b.c[k]??-1)-(a.c[k]??-1)||n};
+const win=r=>!r.j[0]?'Sem previsão em 90 dias':day(r.j[0])===day(r.j[2])?day(r.j[0]):day(r.j[0])+' a '+(r.j[2]?day(r.j[2]):'mais de 90 dias');
+
+const drawDay=()=>{
+  $('days').innerHTML=DAYS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===st.day}">${i===today?'hoje':WD[d.getDay()]}<b>${dm(d)}</b></button>`).join('');
+  const d=DAYS[st.day],t=P.filter(r=>r.d&&r.d[st.day]>=.005).sort((a,b)=>b.d[st.day]-a.d[st.day]).slice(0,10),mx=Math.max(.35,t[0]?.d[st.day]||0);
+  $('dt').textContent=`Mais prováveis em ${dm(d)}`+(st.day===0?`, a partir das ${META.ts.slice(11)}`:'');
+  $('top').innerHTML=t.map(r=>`<li><span>${link(r.b)}</span><i style="width:${r.d[st.day]/mx*100}%"></i><b>${pct(r.d[st.day])}</b></li>`).join('');
+};
+const rows1=()=>{const q=norm($('q1').value),f=$('f1').value;return P.filter(r=>norm(r.b).includes(q)&&(!f||(f==='v')===(r.n>0))).sort(sorter($('s1').value))};
+const draw1=()=>{
+  const R=rows1(),v=all1?R:R.slice(0,15);
+  $('list').innerHTML=v.map(r=>`<tr><td>${link(r.b)}</td>${[0,1,2,4].map(i=>`<td>${cell(r.c[i])}</td>`).join('')}<td>${r.c[0]==null?'':esc(win(r))}</td><td>${r.u?full(r.u):'Ainda não visto'}</td><td>${r.n}</td><td>${esc(r.f)}</td></tr>`).join('');
+  $('m1').hidden=all1||R.length<=15;$('m1').textContent=`Mostrar todos os ${R.length}`;$('e1').hidden=R.length>0;
+  const H=$('heat');
+  H.tHead.innerHTML='<tr><th>Boss</th>'+DAYS.map((d,i)=>`<th class="${i===st.day?'on':''}">${two(d.getDate())}<br>${two(d.getMonth()+1)}</th>`).join('')+'</tr>';
+  H.tBodies[0].innerHTML=R.filter(r=>r.d).map(r=>`<tr><th scope="row">${link(r.b)}</th>${r.d.map(v=>{const h=Math.min(1,v/.4);return `<td style="--v:${h.toFixed(2)}" class="${h>.55?'hi':''}">${v>=.05?Math.round(v*100):''}</td>`}).join('')}</tr>`).join('');
+};
+const rows2=()=>{const q=norm($('q2').value),w=$('w2').value;return M.filter(r=>(!w||r.w===w)&&norm(r.b).includes(q)).sort((a,b)=>sorter($('s2').value)(a,b)||a.w.localeCompare(b.w))};
+const line2=r=>[r.b,r.w,r.n||'',r.t??'',r.q?String(r.q).replace('.',',')+' dias':'',full(r.u)];
+const draw2=()=>{
+  const R=rows2(),w=$('w2').value;
+  $('wl').innerHTML=R.slice(0,lim).map(r=>`<tr>${line2(r).map((x,i)=>`<td>${i?esc(x):link(x)}</td>`).join('')}${r.c.map(v=>`<td>${cell(v)}</td>`).join('')}<td>${esc(r.f)}</td></tr>`).join('');
+  $('m2').hidden=R.length<=lim;$('e2').hidden=R.length>0;
+  $('wn').textContent=(w?`Em ${w}, as mortes com data começam em ${day(META.ini[w])}/${META.ini[w].slice(0,4)}.`:'O início do histórico varia de mundo para mundo.')+` Chances contadas a partir de ${day(META.ts)}, ${META.ts.slice(11)}.`;
+};
+const route=()=>{const h=location.hash.slice(1),v=['asterian-iii','mundos','calculo'].includes(h)?h:'asterian-iii';
+  for(const x of ['asterian-iii','mundos','calculo'])$('v-'+x).hidden=x!==v;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const F=['q1','s1','f1','w2','q2','s2'];
+const start=async s=>{
+  route();
+  try{[P,M,META]=await Promise.all(['projecao.json','mundos.json','meta.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
+  catch{$('dt').textContent='Não foi possível carregar os dados. Recarregue a página.';return}
+  START=new Date(+META.ts.slice(0,4),META.ts.slice(5,7)-1,+META.ts.slice(8,10));DAYS=Array.from({length:31},(_,i)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+i));
+  clock();setInterval(clock,6e4);st.day=Math.min(30,Math.max(0,today));
+  $('w2').innerHTML='<option value="">Todos os mundos</option>'+Object.keys(META.ini).sort().map(w=>`<option>${esc(w)}</option>`).join('');$('w2').value='Elysian';
+  if(s?.f){F.forEach((i,k)=>$(i).value=s.f[k]);const k=DAYS.findIndex(d=>dm(d)===s.dia);if(k>=0)st.day=k;all1=s.all1}
+  $('hc').textContent='Calendário até '+dm(DAYS[30]);$('dq').textContent=Math.round(META.q*100)+'%';
+  drawDay();draw1();draw2();
+  $('late').innerHTML=P.filter(r=>r.o==='I, II, IV, V'&&!r.n).map(r=>`<li><span>${link(r.b)}</span><span>${pct(r.c[2])}</span></li>`).join('');$('late').closest('div').hidden=!$('late').children.length;
+  const oc=P.find(r=>r.b==='Ocyakao');$('fix').innerHTML=(oc?.j[0]?`<li><span>${link('Ocyakao')}${oc.n?'':', se o ciclo começou na abertura'}</span><span>${day(oc.j[0])}</span></li>`:'')+P.filter(r=>r.x).map(r=>`<li><span>${link(r.b)} (${pct(r.p)}${r.b==='Feroxa'?'':' em cada data'})</span><span>${(r.b==='Feroxa'?r.x.slice(0,1):r.x).map(day).join(' e ')}</span></li>`).join('');
+  $('days').children[st.day].scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,0);
+};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.day=+b.dataset.i;const x=$('days').scrollLeft;drawDay();draw1();$('days').scrollLeft=x;$('days').children[st.day].focus({preventScroll:true})};
+$('q1').oninput=$('s1').onchange=$('f1').onchange=draw1;
+$('q2').oninput=$('s2').onchange=$('w2').onchange=()=>{lim=60;draw2()};
+$('m1').onclick=()=>{all1=true;draw1()};$('m2').onclick=()=>{lim+=200;draw2()};
+addEventListener('hashchange',()=>{route();document.querySelector('nav').scrollIntoView()});
+addEventListener('claude:export',e=>{
+  e.detail.setRows('#list',P.map(r=>({Boss:r.b,'24 h':pct(r.c[0]),'3 dias':pct(r.c[1]),'7 dias':pct(r.c[2]),'30 dias':pct(r.c[4]),'Janela provável':r.c[0]==null?'':win(r),'Última aparição':full(r.u),Vezes:String(r.n),'Confiança':r.f})));
+  e.detail.setRows('#wl',M.map(r=>{const x=line2(r).map(String);return {Boss:x[0],Mundo:x[1],'Aparições com data':x[2],'Total no otbosstracker':x[3],'Uma a cada':x[4],'Última aparição':x[5],'24 h':pct(r.c[0]),'3 dias':pct(r.c[1]),'7 dias':pct(r.c[2]),'Confiança':r.f}}));
+});
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document.body,{childList:true,subtree:true});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:F.map(i=>$(i).value),dia:DAYS.length?dm(DAYS[st.day]):'',all1}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
