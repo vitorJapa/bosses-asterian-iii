@@ -141,9 +141,9 @@ const FIXW={Feroxa:'Feroxa_(Mortal)','Hairman the Huge':'Hairman_The_Huge','Man 
 const wiki=b=>'https://www.tibiawiki.com.br/wiki/'+encodeURIComponent(FIXW[b]||b.replace(/ /g,'_')).replace(/'/g,'%27'),link=b=>`<a class="w" href="${wiki(b)}" target="_blank" rel="noopener">${esc(b)}</a>`;
 const sp=()=>new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}).replace(' ','T').slice(0,16),at=x=>new Date(x.slice(0,16)+'Z'),ds=x=>day(x)+' às '+x.slice(11);
 let state='',last=0;
-const clock=()=>{const ts=META.ts,now=sp(),src=META.otb||ts,h=Math.max(0,(at(now)-at(src))/36e5);
+const clock=()=>{const ts=META.ts,now=sp(),src=META.otb?(META.rt>META.otb?META.rt:META.otb):ts,h=Math.max(0,(at(now)-at(src))/36e5);
   today=Math.round((at(now.slice(0,10)+'T00:00')-at(ts.slice(0,10)+'T00:00'))/864e5);
-  $('upd').textContent=(META.otb?`Mortes registradas até ${ds(META.otb)} (Brasília)`+(META.rt<META.otb&&P.length>META.cob?`. Para ${P.length-META.cob} bosses que a fonte aberta não cobre, até ${ds(META.rt)}.`:'.'):`Dados de ${ds(ts)} (Brasília).`)+(state?' '+state:'');
+  $('upd').textContent=(META.otb?`Mortes registradas até ${ds(src)} (Brasília)`+(META.rt<META.otb&&P.length>META.cob?`. Para ${P.length-META.cob} bosses que a fonte aberta não cobre, até ${ds(META.rt)}.`:'.'):`Dados de ${ds(ts)} (Brasília).`)+(state?' '+state:'');
   $('old').hidden=h<36;$('old').textContent='Os dados estão atrasados. Mortes mais recentes não entraram nas chances.';
   document.querySelectorAll('.ts').forEach(e=>e.textContent=`${day(ts)}, ${ts.slice(11)}`)};
 let P=[],M=[],all1=false,lim=60,st={day:0};
