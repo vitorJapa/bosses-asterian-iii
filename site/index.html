@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bosses do Asterian III</title>
-<meta name="claude:search" content="Projeção de aparição dos bosses do RubinOT no servidor Asterian III, dia a dia pelos próximos 31 dias, e levantamento de aparições em 20 mundos. A pessoa escolhe um dia para ver o que checar, busca um boss, ordena pela chance e filtra por mundo. Cada nome abre a página do boss na TibiaWiki BR. A página mostra a hora da última atualização. Banner ilustrado de fantasia no topo e visual grafite neutro com mapa de calor verde-água. Também: boss tracker, calendário de bosses, previsão de respawn.">
+<meta name="claude:search" content="Projeção de aparição dos bosses do RubinOT no servidor Asterian III, dia a dia pelos próximos 31 dias, e levantamento de aparições em 20 mundos. A pessoa escolhe um dia para ver o que checar, busca um boss, ordena pela chance e filtra por mundo. Cada nome abre a página do boss no otbosstracker. A página mostra a hora da última atualização. Banner ilustrado de fantasia no topo e visual grafite neutro com mapa de calor verde-água. Também: boss tracker, calendário de bosses, previsão de respawn.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <style>
@@ -70,7 +70,7 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 <main id="v-asterian-iii">
 <section class="ruby band"><div class="in">
 <h1>Quais bosses checar no Asterian III</h1>
-<p style="margin-top:10px">Escolha o dia e veja os bosses com maior chance de aparecer. O nome de cada boss abre a página dele na TibiaWiki.</p>
+<p style="margin-top:10px">Escolha o dia e veja os bosses com maior chance de aparecer. O nome de cada boss abre o histórico dele no otbosstracker.</p>
 <p id="upd" style="margin-top:6px;font-weight:700;color:#fff"></p>
 <p id="old" hidden style="margin-top:6px"></p>
 <div class="days" id="days" role="group" aria-label="Dia"></div>
@@ -138,8 +138,10 @@ const day=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'',full=s=>s?day(s)+(s.slice(0,4)=
 const ha=s=>{if(!s)return '';const t=x=>Date.parse(x.slice(0,10)),n=Math.round((t(new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}))-t(s))/864e5);return n<1?'Hoje':n===1?'Há 1 dia':`Há ${n} dias`},quando=s=>s?`<span title="${esc(full(s))}">${ha(s)}</span>`:'';
 const pct=v=>v==null?'':v<.005?'<1%':Math.round(v*100)+'%',cell=v=>v==null?'':`<span class="p" style="--v:${v}">${esc(pct(v))}</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
-const FIXW={Feroxa:'Feroxa_(Mortal)','Hairman the Huge':'Hairman_The_Huge','Man in the Cave':'Man_In_The_Cave','Arthom The Hunter':'Arthom_the_Hunter','Tzumrah The Dazzler':'Tzumrah_the_Dazzler','The Voice Of Ruin':'The_Voice_of_Ruin'};
-const wiki=b=>'https://www.tibiawiki.com.br/wiki/'+encodeURIComponent(FIXW[b]||b.replace(/ /g,'_')).replace(/'/g,'%27'),link=b=>`<a class="w" href="${wiki(b)}" target="_blank" rel="noopener">${esc(b)}</a>`;
+// O otbosstracker nao tem pagina destes dois: abrem na TibiaWiki.
+const SEM=['Fernfang','The Mean Masher'];
+const url=(b,w)=>SEM.includes(b)?'https://www.tibiawiki.com.br/wiki/'+b.replace(/ /g,'_'):'https://otbosstracker.com/boss/'+b.replace('Weakened ','').toLowerCase().replace(/ /g,'_').replace(/['.]/g,'')+'?world='+(w==='Asterian I'?'asterian':w.toLowerCase().replace(' ','-'));
+const link=(b,w='Asterian III')=>`<a class="w" href="${esc(url(b,w))}" target="_blank" rel="noopener">${esc(b)}</a>`;
 const sp=()=>new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}).replace(' ','T').slice(0,16),at=x=>new Date(x.slice(0,16)+'Z'),ds=x=>day(x)+' às '+x.slice(11);
 let state='',last=0;
 const clock=()=>{const ts=META.ts,now=sp(),src=META.otb?(META.rt>META.otb?META.rt:META.otb):ts,h=Math.max(0,(at(now)-at(src))/36e5);
@@ -170,7 +172,7 @@ const rows2=()=>{const q=norm($('q2').value),w=$('w2').value;return M.filter(r=>
 const line2=r=>[r.b,r.w,r.n||'',r.t??'',r.q?String(r.q).replace('.',',')+' dias':'',ha(r.u)];
 const draw2=()=>{
   const R=rows2(),w=$('w2').value;
-  $('wl').innerHTML=R.slice(0,lim).map(r=>`<tr>${line2(r).map((x,i)=>`<td>${i===5?quando(r.u):i?esc(x):link(x)}</td>`).join('')}${r.c.map(v=>`<td>${cell(v)}</td>`).join('')}<td>${esc(r.f)}</td></tr>`).join('');
+  $('wl').innerHTML=R.slice(0,lim).map(r=>`<tr>${line2(r).map((x,i)=>`<td>${i===5?quando(r.u):i?esc(x):link(x,r.w)}</td>`).join('')}${r.c.map(v=>`<td>${cell(v)}</td>`).join('')}<td>${esc(r.f)}</td></tr>`).join('');
   $('m2').hidden=R.length<=lim;$('e2').hidden=R.length>0;
   $('wn').textContent=(w?`Em ${w}, as mortes com data começam em ${day(META.ini[w])}/${META.ini[w].slice(0,4)}.`:'O início do histórico varia de mundo para mundo.')+` Chances contadas a partir de ${day(META.ts)}, ${META.ts.slice(11)}.`;
 };

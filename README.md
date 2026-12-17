@@ -1,6 +1,6 @@
 # Bosses do Asterian III
 
-Site com a chance de cada boss do RubinOT aparecer no servidor Asterian III, dia a dia, e o levantamento de aparições em 20 mundos. Cada boss tem link para a página dele na TibiaWiki BR.
+Site com a chance de cada boss do RubinOT aparecer no servidor Asterian III, dia a dia, e o levantamento de aparições em 20 mundos. Cada boss tem link para a página dele no otbosstracker. Fernfang e The Mean Masher, que não existem lá, abrem na TibiaWiki BR.
 
 ## Ver o site
 
