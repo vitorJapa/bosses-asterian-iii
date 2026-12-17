@@ -4,6 +4,10 @@ Site com a chance de cada boss do RubinOT aparecer no servidor Asterian III, dia
 
 ## Ver o site
 
+No ar: https://vitorjapa.github.io/bosses-asterian-iii/
+
+No seu computador:
+
 ```
 python -m http.server 8765 --directory site
 ```
@@ -14,10 +18,12 @@ Abra http://localhost:8765. O site é estático e precisa de um servidor: abrir 
 
 | Caminho | O que é |
 |---|---|
+| `index.html` | Leva o endereço principal do GitHub Pages para `site/` |
 | `site/` | Página e dados já calculados (`projecao.json`, `mundos.json`, `meta.json`) |
 | `atualizar.py` | Refaz as chances e grava os dados em `site/` |
 | `coletar.js` | Lê as mortes na página do boss tracker do rubinottools |
-| `eventos.json` | Histórico de mortes por boss e mundo, em minutos desde 01/01/2026 |
+| `site/calculo.js` | O mesmo cálculo, refeito no navegador a cada visita |
+| `site/eventos.json` | Histórico de mortes por boss e mundo, em minutos desde 01/01/2026 |
 | `planilhas/` | Levantamento e projeção em Excel, retrato de 17/12/2026 às 14:30 |
 
 ## Atualizar os dados
@@ -34,7 +40,11 @@ Para gerar o `novos.json`:
 2. Troque `__DESDE__` no `coletar.js` por uma data (AAAA-MM-DD) e rode o código no console do navegador.
 3. Salve o resultado como `novos.json`.
 
-Os arquivos deste repositório não se atualizam sozinhos.
+## O que se atualiza sozinho
+
+A cada visita, a página busca as mortes no otbosstracker (65 bosses, só a data) e refaz as chances. O rubinottools não aceita leitura por outros sites, então os bosses que só ele cobre dependem de rodar o `atualizar.py` com um `novos.json` e enviar os arquivos de `site/`.
+
+O cálculo existe em `atualizar.py` e `site/calculo.js`: ao mudar um, mude o outro.
 
 ## Como a chance é calculada
 

@@ -2,7 +2,8 @@
 uso: python atualizar.py [novos.json]
 novos.json (opcional, coletado na pagina do rubinottools): {"hora":"AAAA-MM-DDTHH:MM","min":"...","ev":["data|mundo|boss",...]}
 Todos os horarios sao de Brasilia (a fonte os marca como UTC, mas grava a hora de Sao Paulo).
-Saida: site/projecao.json, site/mundos.json, site/meta.json"""
+Saida: site/projecao.json, site/mundos.json, site/meta.json e o historico em site/eventos.json.
+A pagina refaz este mesmo calculo em site/calculo.js: mude os dois juntos."""
 import json,sys,re,os,math,collections,datetime as D,urllib.request
 import numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -10,7 +11,7 @@ rng=np.random.default_rng(); T0=D.datetime(2026,1,1); OPEN=D.datetime(2026,12,10
 days=lambda a,b:(b-a).total_seconds()/86400
 A=[f'Asterian {x}' for x in ('I','II','III','IV','V')]; III='Asterian III'; FIX={'Feroxa':(13,),"Gaz'haragoth":(1,15)}; HORA={'Feroxa':17,"Gaz'haragoth":20}
 norm=lambda s:re.sub('[^a-z]','',s.lower().replace('weakened ',''))
-S=json.load(open('eventos.json',encoding='utf8')); P=lambda x:D.datetime.fromisoformat(x[:16])
+S=json.load(open('site/eventos.json',encoding='utf8')); P=lambda x:D.datetime.fromisoformat(x[:16])
 EV=S['ev']; RT=P(S['rt_ate'])   # EV[boss][mundo]=[minutos desde T0]
 novos=0
 if len(sys.argv)>1:
@@ -48,7 +49,7 @@ for b,ws in EV.items():
         G[b,w]=e
 for (b,w),L in aprox.items():                     # so datas depois da ultima coleta completa
     for t in sorted(L):
-        if t.date()>RT.date() and t<=NOW and all(abs(days(t,x))>1 for x in G.get((b,w),[])): G.setdefault((b,w),[]).append(t); G[b,w].sort()
+        if t.date()>=RT.date() and t.date()<=NOW.date() and all(abs(days(t,x))>1 for x in G.get((b,w),[])): G.setdefault((b,w),[]).append(min(t,NOW)); G[b,w].sort()
 asof=lambda b:NOW if b in cob else RT
 bs=sorted({b for b,_ in G}|{b for b,w in TOT if TOT[b,w]}); ws=sorted({w for _,w in G})
 gaps=lambda w:[(P(a),P(z)) for a,z in S['lacunas']]+([(P(a),P(z)) for a,z in S['lacunas_bellum']] if w=='Bellum' else [])
@@ -144,5 +145,5 @@ assert len(pr)>=80 and len(mu)>=1100 and all(x is None or 0<=x<=1 for r in pr+mu
 def dump(f,a): open('site/'+f,'w',encoding='utf8',newline='\n').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
 dump('projecao.json',pr);dump('mundos.json',mu)
 json.dump(dict(ts=iso(NOW),rt=iso(RT),q=round(Q,2),ini={w:OB[w][0].date().isoformat() for w in ws}),open('site/meta.json','w',encoding='utf8'),ensure_ascii=False)
-json.dump(S,open('eventos.tmp','w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); os.replace('eventos.tmp','eventos.json')
+json.dump(S,open('eventos.tmp','w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); os.replace('eventos.tmp','site/eventos.json')
 print(f'OK. Dados ate {iso(NOW)} (coleta completa ate {iso(RT)}). Mortes novas: {novos}. Desconto: {Q:.2f} ({ob:.0f}/{esp:.0f}). Bosses: {len(pr)}. Linhas: {len(mu)}.')
