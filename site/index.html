@@ -34,7 +34,7 @@ nav a[aria-current]{color:#fff;border-color:var(--teal)}
 #top li{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:5px 0;font-size:18px}
 #top i{display:block;height:20px;background:var(--teal);border-radius:0 3px 3px 0;min-width:3px}
 #top b{text-align:right;font-variant-numeric:lining-nums tabular-nums}
-.side>div+div{margin-top:22px}
+.side>div+div{margin-top:22px}.side>[hidden]+div{margin-top:0}
 .side ul{margin:0;padding:0;list-style:none}.side li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #ffffff2e}.side li span:last-child{flex:none;font-variant-numeric:lining-nums tabular-nums}
 .bar{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 14px}
 label{display:grid;gap:3px;font-size:15px;color:var(--soft);flex:1 1 180px;max-width:300px}
@@ -122,8 +122,8 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 <div><h3>O que conta como aparição</h3><p>Uma morte registrada. Se o boss nasceu e ninguém matou, nenhuma fonte registra. Mortes do mesmo boss no mesmo mundo em menos de 20 horas contam como uma.</p></div>
 <div><h3>Período coberto</h3><p>As mortes com data começam em 26/01/2026 e vão até a última atualização. A fonte não tem registros entre 09/04 e 06/05. O total do otbosstracker em Elysian começa em 03/12/2025. Em alguns mundos, o histórico começa bem depois.</p></div>
 <div><h3>Confiança</h3><p>No Asterian III ninguém tem confiança alta: o servidor ainda é novo. Média exige 100 ou mais intervalos em outros mundos e o boss já visto no III ou em dois outros Asterian.</p></div>
-<div><h3>Bosses com data fixa</h3><p>Ocyakao volta a cada 15 dias. Gaz'haragoth vem nos dias 1 e 15, e Feroxa no dia 13. O padrão se repete em todos os mundos com histórico.</p></div>
-<div><h3>Sem projeção</h3><p>Ferumbras, Ghazbaran, Morgaroth, Orshabaal e Rotworm Queen têm poucos registros para calcular.</p></div>
+<div><h3>Bosses com data fixa</h3><p>Ocyakao volta a cada 15 dias. Gaz'haragoth vem nos dias 1 e 15. O padrão se repete em todos os mundos com histórico.</p></div>
+<div><h3>Sem projeção</h3><p>Rotworm Queen tem poucos registros para calcular.</p></div>
 <div><h3>Atualização</h3><p>Quando o endereço permite, a página busca as mortes no otbosstracker a cada visita e refaz as chances na hora. Os bosses que ele não cobre dependem da última coleta do rubinottools. O topo da página mostra até quando vão os dados.</p></div>
 </div></div></section></main>
 
@@ -201,7 +201,7 @@ const live=async()=>{
   try{
     const get=(u,o)=>fetch(u,{...o,signal:AbortSignal.timeout(3e4)}).then(r=>{if(!r.ok)throw 0;return r.json()});
     const [S,otb]=await Promise.all([get('eventos.json',{cache:'no-cache'}),get('https://otbosstracker.com/data/bosses.json',{referrerPolicy:'no-referrer'})]);
-    const r=await new Promise((ok,no)=>{const w=new Worker('calculo.js');w.onmessage=e=>{w.terminate();e.data.erro?no(e.data.erro):ok(e.data)};w.onerror=e=>{w.terminate();no(e.message)};w.postMessage({S,otb,agora:sp()})});
+    const r=await new Promise((ok,no)=>{const w=new Worker('calculo.js?v=2');w.onmessage=e=>{w.terminate();e.data.erro?no(e.data.erro):ok(e.data)};w.onerror=e=>{w.terminate();no(e.message)};w.postMessage({S,otb,agora:sp()})});
     ({P,M,META}=r);state='';const x=$('days').scrollLeft,f=document.activeElement?.closest?.('#days')&&st.day;paint();$('days').scrollLeft=x;if(f!==false&&f!=null)$('days').children[st.day].focus({preventScroll:true});
   }catch{state='Não deu para buscar mortes novas agora.';clock()}
 };

@@ -42,13 +42,17 @@ Para gerar o `novos.json`:
 
 ## O que se atualiza sozinho
 
-A cada visita, a página busca as mortes no otbosstracker (65 bosses, só a data) e refaz as chances. O rubinottools não aceita leitura por outros sites, então os bosses que só ele cobre dependem de rodar o `atualizar.py` com um `novos.json` e enviar os arquivos de `site/`.
+A cada visita, a página busca as mortes no otbosstracker (só a data da morte) e refaz as chances. O rubinottools não aceita leitura por outros sites, então os bosses que só ele cobre dependem de rodar o `atualizar.py` com um `novos.json` e enviar os arquivos de `site/`.
 
 O cálculo existe em `atualizar.py` e `site/calculo.js`: ao mudar um, mude o outro.
 
 ## Como a chance é calculada
 
-O cálculo usa os intervalos entre mortes de cada boss nos mundos com histórico e o tempo desde a última morte. No Asterian III, são 4.000 simulações por boss, com um desconto para as mortes que ninguém registra em servidor novo. Feroxa (dia 13) e Gaz'haragoth (dias 1 e 15) têm data fixa. Todos os horários são de Brasília.
+O cálculo usa os intervalos entre mortes de cada boss nos mundos com histórico e o tempo desde a última morte. No Asterian III, são 4.000 simulações por boss, com um desconto para as mortes que ninguém registra em servidor novo. Gaz'haragoth (dias 1 e 15) tem data fixa. Todos os horários são de Brasília.
+
+## Tirar ou devolver bosses
+
+Os nomes em `ocultos`, no começo do `site/eventos.json`, não aparecem no site. O histórico deles continua guardado. Para devolver um boss, apague o nome da lista e rode o `atualizar.py`.
 
 ## Fontes
 

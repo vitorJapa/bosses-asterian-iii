@@ -3,7 +3,7 @@ uso: python atualizar.py [novos.json]
 novos.json (opcional, coletado na pagina do rubinottools): {"hora":"AAAA-MM-DDTHH:MM","min":"...","ev":["data|mundo|boss",...]}
 Todos os horarios sao de Brasilia (a fonte os marca como UTC, mas grava a hora de Sao Paulo).
 Saida: site/projecao.json, site/mundos.json, site/meta.json e o historico em site/eventos.json.
-A pagina refaz este mesmo calculo em site/calculo.js: mude os dois juntos."""
+A pagina refaz este mesmo calculo em site/calculo.js: mude os dois juntos e aumente o ?v= do calculo.js no index.html (cache)."""
 import json,sys,re,os,math,collections,datetime as D,urllib.request
 import numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -84,6 +84,8 @@ for b in DI:
     if b in FIX: continue
     x=ren(DI[b],d0,1500); esp+=5*((x>lo)&(x<=d0)).sum(axis=1).mean(); ob+=sum(lo<days(OPEN,t)<=d0 for w in A for t in G.get((b,w),[]))
 Q=float(np.clip(ob/esp,.4,.95))
+# ocultos: ficam no historico (e no desconto acima), mas nao aparecem no site
+bs=[b for b in bs if b not in S.get('ocultos',[])]
 def prox(b):
     x=NOW.replace(hour=HORA[b],minute=0);o=[]
     while len(o)<4:
@@ -141,7 +143,7 @@ for w in ws:
             z=[(a,k,3 if q==w else 1) for q in CL if (b,q) in IV for a,k in IV[b,q]]; el=max(days(u,NOW),0); y=[cond(z,el,h) for h in HS[:3]]; c=[r5(k[0]) for k in y]; own=sum(k for _,k in IV.get((b,w),[])); ne=sum(k for _,k,_ in z)
             f='Baixa' if ne<30 or y[0][1]<10 else 'Alta' if own>=15 and y[0][1]>=30 else 'Média'
         mu.append(dict(b=b,w=w,t=t,n=len(e),q=round(OB[w][1]/len(e),1) if len(e)>1 and w not in A else None,u=iso(u).replace('T12:00','T00:00') if u else None,c=c,f=f))
-assert len(pr)>=80 and len(mu)>=1100 and all(x is None or 0<=x<=1 for r in pr+mu for x in r['c'])
+assert len(pr)>=50 and len(mu)>=600 and all(x is None or 0<=x<=1 for r in pr+mu for x in r['c'])
 def dump(f,a): open('site/'+f,'w',encoding='utf8',newline='\n').write('[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]\n')
 dump('projecao.json',pr);dump('mundos.json',mu)
 json.dump(dict(ts=iso(NOW),rt=iso(RT),q=round(Q,2),ini={w:OB[w][0].date().isoformat() for w in ws}),open('site/meta.json','w',encoding='utf8'),ensure_ascii=False)
