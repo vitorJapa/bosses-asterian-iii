@@ -135,6 +135,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const WD=['dom','seg','ter','qua','qui','sex','sáb'],two=n=>String(n).padStart(2,'0');
 let START,DAYS=[],META,today=0;const dm=d=>two(d.getDate())+'/'+two(d.getMonth()+1);
 const day=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'',full=s=>s?day(s)+(s.slice(0,4)==='2026'?'':'/'+s.slice(0,4))+(s.slice(11)==='00:00'?'':' '+s.slice(11)):'';
+const ha=s=>{if(!s)return '';const t=x=>Date.parse(x.slice(0,10)),n=Math.round((t(new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}))-t(s))/864e5);return n<1?'Hoje':n===1?'Há 1 dia':`Há ${n} dias`},quando=s=>s?`<span title="${esc(full(s))}">${ha(s)}</span>`:'';
 const pct=v=>v==null?'':v<.005?'<1%':Math.round(v*100)+'%',cell=v=>v==null?'':`<span class="p" style="--v:${v}">${esc(pct(v))}</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
 const FIXW={Feroxa:'Feroxa_(Mortal)','Hairman the Huge':'Hairman_The_Huge','Man in the Cave':'Man_In_The_Cave','Arthom The Hunter':'Arthom_the_Hunter','Tzumrah The Dazzler':'Tzumrah_the_Dazzler','The Voice Of Ruin':'The_Voice_of_Ruin'};
@@ -159,17 +160,17 @@ const drawDay=()=>{
 const rows1=()=>{const q=norm($('q1').value),f=$('f1').value;return P.filter(r=>norm(r.b).includes(q)&&(!f||(f==='v')===(r.n>0))).sort(sorter($('s1').value))};
 const draw1=()=>{
   const R=rows1(),v=all1?R:R.slice(0,15);
-  $('list').innerHTML=v.map(r=>`<tr><td>${link(r.b)}</td>${[0,1,2,4].map(i=>`<td>${cell(r.c[i])}</td>`).join('')}<td>${r.c[0]==null?'':esc(win(r))}</td><td>${r.u?full(r.u):'Ainda não visto'}</td><td>${r.n}</td><td>${esc(r.f)}</td></tr>`).join('');
+  $('list').innerHTML=v.map(r=>`<tr><td>${link(r.b)}</td>${[0,1,2,4].map(i=>`<td>${cell(r.c[i])}</td>`).join('')}<td>${r.c[0]==null?'':esc(win(r))}</td><td>${r.u?quando(r.u):'Ainda não visto'}</td><td>${r.n}</td><td>${esc(r.f)}</td></tr>`).join('');
   $('m1').hidden=all1||R.length<=15;$('m1').textContent=`Mostrar todos os ${R.length}`;$('e1').hidden=R.length>0;
   const H=$('heat');
   H.tHead.innerHTML='<tr><th>Boss</th>'+DAYS.map((d,i)=>`<th class="${i===st.day?'on':''}">${two(d.getDate())}<br>${two(d.getMonth()+1)}</th>`).join('')+'</tr>';
   H.tBodies[0].innerHTML=R.filter(r=>r.d).map(r=>`<tr><th scope="row">${link(r.b)}</th>${r.d.map(v=>{const h=Math.min(1,v/.4);return `<td style="--v:${h.toFixed(2)}" class="${h>.55?'hi':''}">${v>=.05?Math.round(v*100):''}</td>`}).join('')}</tr>`).join('');
 };
 const rows2=()=>{const q=norm($('q2').value),w=$('w2').value;return M.filter(r=>(!w||r.w===w)&&norm(r.b).includes(q)).sort((a,b)=>sorter($('s2').value)(a,b)||a.w.localeCompare(b.w))};
-const line2=r=>[r.b,r.w,r.n||'',r.t??'',r.q?String(r.q).replace('.',',')+' dias':'',full(r.u)];
+const line2=r=>[r.b,r.w,r.n||'',r.t??'',r.q?String(r.q).replace('.',',')+' dias':'',ha(r.u)];
 const draw2=()=>{
   const R=rows2(),w=$('w2').value;
-  $('wl').innerHTML=R.slice(0,lim).map(r=>`<tr>${line2(r).map((x,i)=>`<td>${i?esc(x):link(x)}</td>`).join('')}${r.c.map(v=>`<td>${cell(v)}</td>`).join('')}<td>${esc(r.f)}</td></tr>`).join('');
+  $('wl').innerHTML=R.slice(0,lim).map(r=>`<tr>${line2(r).map((x,i)=>`<td>${i===5?quando(r.u):i?esc(x):link(x)}</td>`).join('')}${r.c.map(v=>`<td>${cell(v)}</td>`).join('')}<td>${esc(r.f)}</td></tr>`).join('');
   $('m2').hidden=R.length<=lim;$('e2').hidden=R.length>0;
   $('wn').textContent=(w?`Em ${w}, as mortes com data começam em ${day(META.ini[w])}/${META.ini[w].slice(0,4)}.`:'O início do histórico varia de mundo para mundo.')+` Chances contadas a partir de ${day(META.ts)}, ${META.ts.slice(11)}.`;
 };
@@ -211,7 +212,7 @@ $('q2').oninput=$('s2').onchange=$('w2').onchange=()=>{lim=60;draw2()};
 $('m1').onclick=()=>{all1=true;draw1()};$('m2').onclick=()=>{lim+=200;draw2()};
 addEventListener('hashchange',()=>{route();document.querySelector('nav').scrollIntoView()});
 addEventListener('claude:export',e=>{
-  e.detail.setRows('#list',P.map(r=>({Boss:r.b,'24 h':pct(r.c[0]),'3 dias':pct(r.c[1]),'7 dias':pct(r.c[2]),'30 dias':pct(r.c[4]),'Janela provável':r.c[0]==null?'':win(r),'Última aparição':full(r.u),Vezes:String(r.n),'Confiança':r.f})));
+  e.detail.setRows('#list',P.map(r=>({Boss:r.b,'24 h':pct(r.c[0]),'3 dias':pct(r.c[1]),'7 dias':pct(r.c[2]),'30 dias':pct(r.c[4]),'Janela provável':r.c[0]==null?'':win(r),'Última aparição':ha(r.u),Vezes:String(r.n),'Confiança':r.f})));
   e.detail.setRows('#wl',M.map(r=>{const x=line2(r).map(String);return {Boss:x[0],Mundo:x[1],'Aparições com data':x[2],'Total no otbosstracker':x[3],'Uma a cada':x[4],'Última aparição':x[5],'24 h':pct(r.c[0]),'3 dias':pct(r.c[1]),'7 dias':pct(r.c[2]),'Confiança':r.f}}));
 });
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document.body,{childList:true,subtree:true});
