@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Bosses do Asterian III</title>
-<meta name="claude:search" content="Projeção de aparição dos bosses do RubinOT no servidor Asterian III, dia a dia pelos próximos 31 dias, e levantamento de aparições em 20 mundos. A pessoa escolhe um dia para ver o que checar, busca um boss, ordena pela chance e filtra por mundo. Cada nome abre a página do boss no otbosstracker. A página mostra a hora da última atualização. Banner ilustrado de fantasia no topo e visual grafite neutro com mapa de calor verde-água. Também: boss tracker, calendário de bosses, previsão de respawn.">
+<title>Bosses do Dimensian</title>
+<meta name="claude:search" content="Projeção de aparição dos bosses do RubinOT no servidor Dimensian, dia a dia pelos próximos 31 dias, e levantamento de aparições nos outros mundos abertos. A pessoa escolhe um dia para ver o que checar, busca um boss, ordena pela chance e filtra por mundo. Cada nome abre a página do boss no otbosstracker. A página mostra a hora da última atualização. Banner ilustrado de fantasia no topo e visual grafite neutro com mapa de calor verde-água. Também: boss tracker, calendário de bosses, previsão de respawn.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap">
 <style>
@@ -64,12 +64,12 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 </style>
 </head>
 <body>
-<header><img src="banner.jpg" width="1344" height="756" alt="RubinOT, Asterian III, Portal de Caça a Bosses: quatro heróis enfrentam um demônio alado, e um jogador pergunta: Bora boss?"></header>
-<nav aria-label="Seções"><div class="in"><a href="#asterian-iii">Asterian III</a><a href="#mundos">Todos os mundos</a><a href="#calculo">Cálculo</a></div></nav>
+<header><img src="banner-dimensian.jpg" width="1344" height="756" alt="RubinOT, Dimensian, Portal de Caça a Bosses: quatro heróis enfrentam um demônio alado, e um jogador pergunta: Bora boss?"></header>
+<nav aria-label="Seções"><div class="in"><a href="#dimensian">Dimensian</a><a href="#mundos">Todos os mundos</a><a href="#calculo">Cálculo</a></div></nav>
 
-<main id="v-asterian-iii">
+<main id="v-dimensian">
 <section class="ruby band"><div class="in">
-<h1>Quais bosses checar no Asterian III</h1>
+<h1>Quais bosses checar no Dimensian</h1>
 <p style="margin-top:10px">Escolha o dia e veja os bosses com maior chance de aparecer. O nome de cada boss abre o histórico dele no otbosstracker.</p>
 <p id="upd" style="margin-top:6px;font-weight:700;color:#fff"></p>
 <p id="old" hidden style="margin-top:6px"></p>
@@ -77,7 +77,7 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 <div class="hero">
 <div><h3 id="dt"></h3><ol id="top"></ol></div>
 <div class="side">
-<div><h3>Só faltam no Asterian III</h3><p>Já apareceram nos outros quatro Asterian. Chance em 7 dias:</p><ul id="late"></ul></div>
+<div><h3>Mundo novo</h3><p>O Dimensian abriu em 23/12/2026, na fusão dos Asterian, e começa aqui sem histórico. <span id="seen"></span></p></div>
 <div><h3>Datas fixas</h3><ul id="fix"></ul></div>
 </div></div>
 </div></section>
@@ -87,7 +87,7 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 <p class="note">Contada a partir de <span class="ts"></span>. A janela é o período em que a próxima aparição tem 50% de chance de cair.</p>
 <div class="bar"><label>Buscar boss<input id="q1" type="search" autocomplete="off" placeholder="Ex.: Yeti"></label>
 <label>Ordenar por<select id="s1"><option value="2">Chance em 7 dias</option><option value="0">Chance em 24 h</option><option value="1">Chance em 3 dias</option><option value="4">Chance em 30 dias</option><option value="u">Última aparição</option><option value="b">Nome</option></select></label>
-<label>Mostrar<select id="f1"><option value="">Todos os bosses</option><option value="v">Já vistos no Asterian III</option><option value="n">Ainda não vistos</option></select></label></div>
+<label>Mostrar<select id="f1"><option value="">Todos os bosses</option><option value="v">Já vistos no Dimensian</option><option value="n">Ainda não vistos</option></select></label></div>
 <table class="stack"><thead><tr><th>Boss<th>24 h<th>3 dias<th>7 dias<th>30 dias<th>Janela provável<th>Última aparição<th>Vezes<th>Confiança</tr></thead><tbody id="list"></tbody></table>
 <p id="e1" class="note" hidden>Nenhum boss encontrado. Confira o nome ou mude o filtro.</p>
 <button class="more" id="m1">Mostrar todos</button>
@@ -106,25 +106,25 @@ footer{background:var(--deep);color:#d5d8dc;padding:22px max(4vw,16px)}footer a{
 <div class="bar"><label>Mundo<select id="w2"></select></label><label>Buscar boss<input id="q2" type="search" autocomplete="off" placeholder="Ex.: Ocyakao"></label>
 <label>Ordenar por<select id="s2"><option value="0">Chance em 24 h</option><option value="1">Chance em 3 dias</option><option value="2">Chance em 7 dias</option><option value="n">Mais aparições</option><option value="u">Última aparição</option><option value="b">Nome</option></select></label></div>
 <table class="stack"><thead><tr><th>Boss<th>Mundo<th>Aparições com data<th>Total no otbosstracker<th>Uma a cada<th>Última aparição<th>24 h<th>3 dias<th>7 dias<th>Confiança</tr></thead><tbody id="wl"></tbody></table>
-<p id="e2" class="note" hidden>Nenhum registro desse boss nesse mundo.</p>
+<p id="e2" class="note" hidden>Nenhum registro ainda.</p>
 <button class="more" id="m2">Mostrar mais</button>
 </div></section></main>
 
 <main id="v-calculo" hidden><section class="band"><div class="in">
 <h1>Como a chance é calculada</h1>
-<p style="margin-top:14px">O cálculo olha quantos dias cada boss costuma levar para voltar, em todos os mundos com histórico, e quantos dias já se passaram desde a última morte. No Asterian III, se o boss nunca foi visto, a contagem começa na abertura do servidor.</p>
+<p style="margin-top:14px">O cálculo olha quantos dias cada boss costuma levar para voltar, em todos os mundos com histórico, e quantos dias já se passaram desde a última morte. No Dimensian, se o boss nunca foi visto, a contagem começa na abertura, em 23/12/2026. O que morreu nos Asterian não conta como última morte.</p>
 <div class="facts">
 <div><span class="big">3.760 / 3.658</span><h3>Previsto e ocorrido</h3><p>Aparições em 30 dias que a simulação previu em seis mundos antigos, e as que de fato houve.</p></div>
 <div><span class="big">84% / 83%</span><h3>Teste da chance em 7 dias</h3><p>Nos outros mundos, quando o cálculo dava 84%, o boss apareceu em 83% das vezes. Quando dava 25%, em 26%.</p></div>
-<div><span class="big" id="dq"></span><h3>Desconto de servidor novo</h3><p>Nos cinco Asterian apareceram menos bosses que o previsto, provavelmente porque parte nasce e ninguém mata. A projeção desconta essa diferença, e o desconto é refeito a cada atualização com os últimos 30 dias.</p></div>
+<div><span class="big" id="dq"></span><h3>Desconto de servidor novo</h3><p>Nos mundos de instância (os cinco Asterian, até a fusão, e os dois atuais) apareceram menos bosses que o previsto, provavelmente porque parte nasce e ninguém mata. A projeção desconta essa diferença, e o desconto é refeito a cada atualização com os últimos 30 dias.</p></div>
 </div>
 <div class="facts" style="margin-top:44px">
 <div><h3>O que conta como aparição</h3><p>Uma morte registrada. Se o boss nasceu e ninguém matou, nenhuma fonte registra. Mortes do mesmo boss no mesmo mundo em menos de 20 horas contam como uma.</p></div>
-<div><h3>Período coberto</h3><p>As mortes com data começam em 26/01/2026 e vão até a última atualização. A fonte não tem registros entre 09/04 e 06/05. O total do otbosstracker em Elysian começa em 03/12/2025. Em alguns mundos, o histórico começa bem depois.</p></div>
-<div><h3>Confiança</h3><p>No Asterian III ninguém tem confiança alta: o servidor ainda é novo. Média exige 100 ou mais intervalos em outros mundos e o boss já visto no III ou em dois outros Asterian.</p></div>
+<div><h3>Período coberto</h3><p>As mortes com data começam em 26/01/2026 e vão até a última atualização. A fonte não tem registros entre 09/04 e 06/05. O total do otbosstracker em Elysian começa em 03/12/2025. Em alguns mundos, o histórico começa bem depois. Os nove mundos que fecharam em 23/12 saíram das listas, mas os intervalos dos quatro clássicos continuam no cálculo.</p></div>
+<div><h3>Confiança</h3><p>No Dimensian ninguém tem confiança alta: o servidor ainda é novo. Média exige 100 ou mais intervalos em outros mundos e o boss já visto no Dimensian ou em pelo menos dois outros mundos de instância.</p></div>
 <div><h3>Bosses com data fixa</h3><p>Ocyakao volta a cada 15 dias. Gaz'haragoth vem nos dias 1 e 15. O padrão se repete em todos os mundos com histórico.</p></div>
 <div><h3>Sem projeção</h3><p>Rotworm Queen tem poucos registros para calcular.</p></div>
-<div><h3>Atualização</h3><p>Quando o endereço permite, a página busca as mortes no otbosstracker a cada visita e refaz as chances na hora. Os bosses que ele não cobre dependem da última coleta do rubinottools. O topo da página mostra até quando vão os dados.</p></div>
+<div><h3>Atualização</h3><p>Quando o endereço permite, a página busca as mortes no otbosstracker a cada visita e refaz as chances na hora. Os mundos e bosses que ele não cobre dependem da coleta do rubinottools, feita algumas vezes por dia. O topo da página mostra até quando vão os dados.</p></div>
 </div></div></section></main>
 
 <footer><div class="in">Dados: <a href="https://www.rubinottools.com/boss-tracker">rubinottools.com</a> e <a href="https://otbosstracker.com/">otbosstracker.com</a>. Horários de Brasília.</div></footer>
@@ -140,16 +140,16 @@ const pct=v=>v==null?'':v<.005?'<1%':Math.round(v*100)+'%',cell=v=>v==null?'':`<
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
 // O otbosstracker nao tem pagina destes dois: abrem na TibiaWiki.
 const SEM=['Fernfang','The Mean Masher'];
-const url=(b,w)=>SEM.includes(b)?'https://www.tibiawiki.com.br/wiki/'+b.replace(/ /g,'_'):'https://otbosstracker.com/boss/'+b.replace('Weakened ','').toLowerCase().replace(/ /g,'_').replace(/['.]/g,'')+'?world='+(w==='Asterian I'?'asterian':w.toLowerCase().replace(' ','-'));
-const link=(b,w='Asterian III')=>`<a class="w" href="${esc(url(b,w))}" target="_blank" rel="noopener">${esc(b)}</a>`;
+const url=(b,w)=>SEM.includes(b)?'https://www.tibiawiki.com.br/wiki/'+b.replace(/ /g,'_'):'https://otbosstracker.com/boss/'+b.replace('Weakened ','').toLowerCase().replace(/ /g,'_').replace(/['.]/g,'')+'?world='+(META.otbw.includes(w)?w.toLowerCase():'todos');
+const link=(b,w=META.w)=>`<a class="w" href="${esc(url(b,w))}" target="_blank" rel="noopener">${esc(b)}</a>`;
 const sp=()=>new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}).replace(' ','T').slice(0,16),at=x=>new Date(x.slice(0,16)+'Z'),ds=x=>day(x)+' às '+x.slice(11);
 let state='',last=0;
-const clock=()=>{const ts=META.ts,now=sp(),src=META.otb?(META.rt>META.otb?META.rt:META.otb):ts,h=Math.max(0,(at(now)-at(src))/36e5);
+const clock=()=>{const ts=META.ts,now=sp(),src=META.otb&&META.cob&&META.otb>META.rt?META.otb:META.rt,h=Math.max(0,(at(now)-at(src))/36e5);
   today=Math.round((at(now.slice(0,10)+'T00:00')-at(ts.slice(0,10)+'T00:00'))/864e5);
-  $('upd').textContent=(META.otb?`Mortes registradas até ${ds(src)} (Brasília)`+(META.rt<META.otb&&P.length>META.cob?`. Para ${P.length-META.cob} bosses que a fonte aberta não cobre, até ${ds(META.rt)}.`:'.'):`Dados de ${ds(ts)} (Brasília).`)+(state?' '+state:'');
+  $('upd').textContent=(META.otb&&META.cob?`Mortes registradas até ${ds(src)} (Brasília)`+(META.rt<META.otb&&P.length>META.cob?`. Para ${P.length-META.cob} bosses que a fonte aberta não cobre, até ${ds(META.rt)}.`:'.'):`Mortes registradas no ${META.w} até ${ds(META.rt)} (Brasília).`)+(state?' '+state:'');
   $('old').hidden=h<36;$('old').textContent='Os dados estão atrasados. Mortes mais recentes não entraram nas chances.';
   document.querySelectorAll('.ts').forEach(e=>e.textContent=`${day(ts)}, ${ts.slice(11)}`)};
-let P=[],M=[],all1=false,lim=60,st={day:0};
+let P=[],M=[],all1=false,lim=60,LIVE=/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname),st={day:0};
 const sorter=k=>(a,b)=>{const n=a.b.localeCompare(b.b);if(k==='b')return n;if(k==='u')return (b.u||'').localeCompare(a.u||'')||n;if(k==='n')return b.n-a.n||n;return (b.c[k]??-1)-(a.c[k]??-1)||n};
 const win=r=>!r.j[0]?'Sem previsão em 90 dias':day(r.j[0])===day(r.j[2])?day(r.j[0]):day(r.j[0])+' a '+(r.j[2]?day(r.j[2]):'mais de 90 dias');
 
@@ -157,7 +157,7 @@ const drawDay=()=>{
   $('days').innerHTML=DAYS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===st.day}">${i===today?'hoje':WD[d.getDay()]}<b>${dm(d)}</b></button>`).join('');
   const d=DAYS[st.day],t=P.filter(r=>r.d&&r.d[st.day]>=.005).sort((a,b)=>b.d[st.day]-a.d[st.day]).slice(0,10),mx=Math.max(.35,t[0]?.d[st.day]||0);
   $('dt').textContent=`Mais prováveis em ${dm(d)}`+(st.day===0?`, a partir das ${META.ts.slice(11)}`:'');
-  $('top').innerHTML=t.map(r=>`<li><span>${link(r.b)}</span><i style="width:${r.d[st.day]/mx*100}%"></i><b>${pct(r.d[st.day])}</b></li>`).join('');
+  $('top').innerHTML=t.map(r=>`<li><span>${link(r.b)}</span><i style="width:${r.d[st.day]/mx*100}%"></i><b>${pct(r.d[st.day])}</b></li>`).join('')||`<li style="display:block">Nenhum boss tem chance relevante neste dia. Num mundo novo, os primeiros costumam aparecer a partir do quarto dia. Veja os dias seguintes acima.</li>`;
 };
 const rows1=()=>{const q=norm($('q1').value),f=$('f1').value;return P.filter(r=>norm(r.b).includes(q)&&(!f||(f==='v')===(r.n>0))).sort(sorter($('s1').value))};
 const draw1=()=>{
@@ -176,8 +176,8 @@ const draw2=()=>{
   $('m2').hidden=R.length<=lim;$('e2').hidden=R.length>0;
   $('wn').textContent=(w?`Em ${w}, as mortes com data começam em ${day(META.ini[w])}/${META.ini[w].slice(0,4)}.`:'O início do histórico varia de mundo para mundo.')+` Chances contadas a partir de ${day(META.ts)}, ${META.ts.slice(11)}.`;
 };
-const route=()=>{const h=location.hash.slice(1),v=['asterian-iii','mundos','calculo'].includes(h)?h:'asterian-iii';
-  for(const x of ['asterian-iii','mundos','calculo'])$('v-'+x).hidden=x!==v;
+const route=()=>{const h=location.hash.slice(1),v=['dimensian','mundos','calculo'].includes(h)?h:'dimensian';
+  for(const x of ['dimensian','mundos','calculo'])$('v-'+x).hidden=x!==v;
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 const F=['q1','s1','f1','w2','q2','s2'];
 const start=async s=>{
@@ -185,7 +185,7 @@ const start=async s=>{
   try{[P,M,META]=await Promise.all(['projecao.json','mundos.json','meta.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})))}
   catch{$('dt').textContent='Não foi possível carregar os dados. Recarregue a página.';return}
   paint(s);$('days').children[st.day].scrollIntoView({block:'nearest',inline:'center'});scrollTo(0,0);
-  setInterval(()=>{clock();if(!document.hidden&&Date.now()-last>9e5)live()},6e4);live();
+  setInterval(()=>{clock();if(!document.hidden&&LIVE&&Date.now()-last>9e5)live()},6e4);if(LIVE)live();
 };
 const paint=s=>{
   const dia=s?.dia||(DAYS.length?dm(DAYS[st.day]):''),w=$('w2').value,first=!DAYS.length;
@@ -195,7 +195,7 @@ const paint=s=>{
   if(s?.f){F.forEach((i,k)=>$(i).value=s.f[k]);all1=s.all1}
   $('hc').textContent='Calendário até '+dm(DAYS[30]);$('dq').textContent=Math.round(META.q*100)+'%';
   drawDay();draw1();draw2();
-  $('late').innerHTML=P.filter(r=>r.o==='I, II, IV, V'&&!r.n).map(r=>`<li><span>${link(r.b)}</span><span>${pct(r.c[2])}</span></li>`).join('');$('late').closest('div').hidden=!$('late').children.length;
+  const vis=P.filter(r=>r.n).length;$('seen').textContent=vis?`${vis} de ${P.length} bosses já apareceram.`:'Nenhum boss apareceu até agora.';
   const oc=P.find(r=>r.b==='Ocyakao');$('fix').innerHTML=(oc?.j[0]?`<li><span>${link('Ocyakao')}${oc.n?'':', se o ciclo começou na abertura'}</span><span>${day(oc.j[0])}</span></li>`:'')+P.filter(r=>r.x).map(r=>`<li><span>${link(r.b)} (${pct(r.p)}${r.b==='Feroxa'?'':' em cada data'})</span><span>${(r.b==='Feroxa'?r.x.slice(0,1):r.x).map(day).join(' e ')}</span></li>`).join('');
 };
 // Busca as mortes novas na fonte aberta e refaz as contas. Se falhar, fica o ultimo calculo.
@@ -204,7 +204,7 @@ const live=async()=>{
   try{
     const get=(u,o)=>fetch(u,{...o,signal:AbortSignal.timeout(3e4)}).then(r=>{if(!r.ok)throw 0;return r.json()});
     const [S,otb]=await Promise.all([get('eventos.json',{cache:'no-cache'}),get('https://otbosstracker.com/data/bosses.json',{referrerPolicy:'no-referrer'})]);
-    const r=await new Promise((ok,no)=>{const w=new Worker('calculo.js?v=2');w.onmessage=e=>{w.terminate();e.data.erro?no(e.data.erro):ok(e.data)};w.onerror=e=>{w.terminate();no(e.message)};w.postMessage({S,otb,agora:sp()})});
+    const r=await new Promise((ok,no)=>{const w=new Worker('calculo.js?v=3');w.onmessage=e=>{w.terminate();e.data.erro?no(e.data.erro):ok(e.data)};w.onerror=e=>{w.terminate();no(e.message)};w.postMessage({S,otb,agora:sp()})});
     ({P,M,META}=r);state='';const x=$('days').scrollLeft,f=document.activeElement?.closest?.('#days')&&st.day;paint();$('days').scrollLeft=x;if(f!==false&&f!=null)$('days').children[st.day].focus({preventScroll:true});
   }catch{state='Não deu para buscar mortes novas agora.';clock()}
 };

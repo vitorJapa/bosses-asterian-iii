@@ -1,6 +1,6 @@
-# Bosses do Asterian III
+# Bosses do Dimensian
 
-Site com a chance de cada boss do RubinOT aparecer no servidor Asterian III, dia a dia, e o levantamento de aparições em 20 mundos. Cada boss tem link para a página dele no otbosstracker. Fernfang e The Mean Masher, que não existem lá, abrem na TibiaWiki BR.
+Site com a chance de cada boss do RubinOT aparecer no servidor Dimensian, dia a dia, e o levantamento de aparições nos outros mundos abertos. Cada boss tem link para a página dele no otbosstracker. Fernfang e The Mean Masher, que não existem lá, abrem na TibiaWiki BR.
 
 ## Ver o site
 
@@ -48,11 +48,15 @@ O cálculo existe em `atualizar.py` e `site/calculo.js`: ao mudar um, mude o out
 
 ## Como a chance é calculada
 
-O cálculo usa os intervalos entre mortes de cada boss nos mundos com histórico e o tempo desde a última morte. No Asterian III, são 4.000 simulações por boss, com um desconto para as mortes que ninguém registra em servidor novo. Gaz'haragoth (dias 1 e 15) tem data fixa. Todos os horários são de Brasília.
+O cálculo usa os intervalos entre mortes de cada boss nos mundos com histórico e o tempo desde a última morte. No Dimensian, são 4.000 simulações por boss, com um desconto para as mortes que ninguém registra em servidor novo. Gaz'haragoth (dias 1 e 15) tem data fixa. Todos os horários são de Brasília.
 
 ## Tirar ou devolver bosses
 
 Os nomes em `ocultos`, no começo do `site/eventos.json`, não aparecem no site. O histórico deles continua guardado. Para devolver um boss, apague o nome da lista e rode o `atualizar.py`.
+
+## Quando um mundo abre ou fecha
+
+A chave `mundos`, no começo do `site/eventos.json`, diz qual é o mundo da página inicial (`principal`), quais são do mesmo tipo dele (`instancia`) e as datas de abertura e fechamento. Mundos fechados saem das listas. O Dimensian abriu em 23/12/2026, na fusão dos Asterian, e é tratado como novo. O horário de abertura (12:00) é uma estimativa.
 
 ## Fontes
 
